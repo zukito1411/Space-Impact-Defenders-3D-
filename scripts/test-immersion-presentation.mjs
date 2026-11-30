@@ -16,7 +16,7 @@ function load(file, imports = {}, globals = {}) {
   return exports
 }
 const manifest = JSON.parse(readFileSync('public/audio/immersion/manifest.json', 'utf8'))
-assert.equal(manifest.files.length, 51)
+assert.equal(manifest.files.length, 47)
 for (const entry of manifest.files) {
   const bytes = readFileSync(`public/${entry.file}`)
   assert.equal(bytes.subarray(0, 4).toString(), 'OggS')
@@ -228,4 +228,4 @@ assert.deepEqual(Array.from(defense.update(true, true, .8, 1, [{ id: 1, active: 
 now += 7000
 defense.update(true, true, .8, 1, [], null)
 assert.equal(cues.filter(cue => cue[0] === 'hq-warning').length, alerts + 1)
-console.log('Immersion: 51 asset hashes, bounded voices, priority, immediate mute, late decode/play cancellation, score timing, pause-safe contacts, network deduplication, synergy activation and HQ cooldown passed')
+console.log(`Immersion: ${manifest.files.length} asset hashes, bounded voices, priority, immediate mute, late decode/play cancellation, score timing, pause-safe contacts, network deduplication, synergy activation and HQ cooldown passed`)

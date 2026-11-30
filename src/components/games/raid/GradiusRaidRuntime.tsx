@@ -385,11 +385,6 @@ export function GradiusRaid({
   const firstCounterattackRef = useRef(false)
   const command = getCommandText(language)
 
-  const sendOpeningCue = useCallback((cue: typeof openingCue) => {
-    setOpeningCue(cue)
-    if (cue) fleetAudio.radio(cue)
-  }, [fleetAudio])
-
   useEffect(() => () => fleetAudio.stop(), [fleetAudio])
 
   const [scenePresentation] = useState(() => new RaidScenePresentation())
@@ -3629,7 +3624,7 @@ export function GradiusRaid({
     stageEntryRef.current = underway ? MESIAH_ENTRY_SECONDS : CARRIER_LAUNCH_SECONDS - launchOffset
     initialLaunchRef.current = true
     if (guidedOpening) fleetAudio.signal()
-    sendOpeningCue(guidedOpening ? 'departure' : null)
+    setOpeningCue(guidedOpening ? 'departure' : null)
     if (stageEntryRef.current > 0) {
       const dock = sampleCarrierLaunch(launchOffset, landscapeRef.current, prefersRaidReducedMotion(), (viewportMetricsRef.current?.cssHeight ?? 800) < 700, underway)
       playerRef.current.x = dock.x
@@ -5210,7 +5205,7 @@ export function GradiusRaid({
         const pendingNextStage = pendingNextStageRef.current
         if (coachOpeningRef.current && stageRef.current === 1 && pendingNextStage === 2) {
           coachOpeningRef.current = false
-          sendOpeningCue(null)
+          setOpeningCue(null)
         }
         if (pendingNextStage !== null) {
           pendingNextStageRef.current = null
@@ -5289,7 +5284,7 @@ export function GradiusRaid({
           carrierStopRef.current = null
           startRaidBgm(stageRef.current, 'cruise')
           if (!stop) journeyStageAgeRef.current = 0
-          if (coachOpeningRef.current && stageRef.current === 1) sendOpeningCue('steer')
+          if (coachOpeningRef.current && stageRef.current === 1) setOpeningCue('steer')
           syncSnapshot()
         }
         pointerTargetRef.current = null
@@ -5329,7 +5324,7 @@ export function GradiusRaid({
     }
 
     if (coachOpeningRef.current && stageRef.current === 1 && journeyStageAgeRef.current >= 9.5
-      && journeyStageAgeRef.current - dt < 9.5) sendOpeningCue(null)
+      && journeyStageAgeRef.current - dt < 9.5) setOpeningCue(null)
 
     const previousPlayerX = player.x
     const previousPlayerY = player.y
@@ -6501,14 +6496,14 @@ export function GradiusRaid({
           Math.max(0, COMMAND_SHOT_LIMIT - enemyShotsRef.current.length), emitCommandBossShot, guidedOpening)
         if (event & COMMAND_WARNING) {
           markBossAttack(enemy, 'charge', enemy.bossWarningSeconds)
-          if (guidedOpening && enemy.bossAttackSerial === 0) sendOpeningCue('charge')
-          else if (guidedOpening && enemy.bossAttackSerial === 1) sendOpeningCue(null)
+          if (guidedOpening && enemy.bossAttackSerial === 0) setOpeningCue('charge')
+          else if (guidedOpening && enemy.bossAttackSerial === 1) setOpeningCue(null)
         }
         if (event & COMMAND_FIRED) markBossAttack(enemy, commandBossReleaseCue(enemy))
         if (guidedOpening && enemy.bossAttackSerial === 0 && enemy.bossAttackState === 'recovery'
           && (enemy.bossRecoverySeconds ?? 0) - (enemy.bossAttackTimer ?? 0) >= .68 && !firstCounterattackRef.current) {
           firstCounterattackRef.current = true
-          sendOpeningCue('recovery')
+          setOpeningCue('recovery')
         }
       }
       if (enemy.isMiniBoss && enemy.y >= 12) {
@@ -7811,7 +7806,7 @@ export function GradiusRaid({
     if (remotePlayerRef.current && remotePlayerRef.current.score > highScoreRef.current) {
       highScoreRef.current = remotePlayerRef.current.score
     }
-  }, [activateNuke, addRipple, beginCarrierRecovery, sendOpeningCue, dropEnemyPowerUp, collectLevelUpReward, collectPendingLevelUpRewards, emitCommandBossShot, damagePlayer, destroyPlayer, detonateNuke, finishBarrage, fireEnemy, firePlayer, getLivingPlayers, getNearestLivingPlayer, showRaidVictory, spawnAsteroidCluster, planAsteroidCluster, spawnBoss, spawnCruiseEncounter, spawnEnemyAt, spawnFormation, spawnScoutWing, spawnPowerUp, spawnLevelUpPowerUp, spawnSparks, scenePresentation, startRaidBgm, startRandomRaidEvent, stopRaidBgm, submitRaidLeaderboardScore, syncBossRushStageLevel, syncSnapshot, resolveBossKind, triggerScreenShake])
+  }, [activateNuke, addRipple, beginCarrierRecovery, dropEnemyPowerUp, collectLevelUpReward, collectPendingLevelUpRewards, emitCommandBossShot, damagePlayer, destroyPlayer, detonateNuke, finishBarrage, fireEnemy, firePlayer, getLivingPlayers, getNearestLivingPlayer, showRaidVictory, spawnAsteroidCluster, planAsteroidCluster, spawnBoss, spawnCruiseEncounter, spawnEnemyAt, spawnFormation, spawnScoutWing, spawnPowerUp, spawnLevelUpPowerUp, spawnSparks, scenePresentation, startRaidBgm, startRandomRaidEvent, stopRaidBgm, submitRaidLeaderboardScore, syncBossRushStageLevel, syncSnapshot, resolveBossKind, triggerScreenShake])
 
   const getRaidMenuScope = useCallback(() => {
     const root = rootRef.current

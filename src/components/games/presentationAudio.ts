@@ -65,7 +65,7 @@ async function load(clip: ImmersionClip): Promise<AudioBuffer | null> {
 const COMBAT_SAMPLES: readonly ImmersionClip[] = [
   'field-hit', 'shield-hit', 'combined-hit', 'field-break', 'shield-break', 'hull-hit', 'repair',
   'fighter-death', 'armored-death', 'capital-death',
-  'fleet-motif', 'fleet-departure', 'fleet-steer', 'fleet-charge', 'fleet-recovery',
+  'fleet-motif',
 ]
 
 export function warmImmersionAudio(clips: readonly ImmersionClip[] = COMBAT_SAMPLES) {

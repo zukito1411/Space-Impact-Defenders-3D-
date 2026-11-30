@@ -1,6 +1,6 @@
 import { SampleScene } from './presentationAudio'
 
-type FleetMessage = 'departure' | 'steer' | 'charge' | 'recovery' | 'defense-orders' | 'deployed'
+type FleetMessage = 'defense-orders' | 'deployed'
 
 export class FleetAudio {
   private music = new SampleScene()
